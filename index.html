@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ethan Zemanick — Computer Vision &amp; AI Systems</title>
+  <meta name="description" content="Ethan Zemanick is a computer vision and AI systems engineer in Syracuse, NY, pursuing a master’s in artificial intelligence at Johns Hopkins University.">
+  <meta name="theme-color" content="#101012">
+  <link rel="icon" href="ez.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script src="sculpture.js" defer></script>
+</head>
+<body id="home">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.4 14.2a9 9 0 0 1-10.6-11 9 9 0 1 0 10.6 11Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<a class="skip" href="#notes">Skip to notes</a>
+<div class="wrap">
+<header class="mast">
+  <a class="logo" href="#home" aria-label="Ethan Zemanick home"><svg viewBox="0 0 56 30" aria-hidden="true"><path d="M5 2h23l-4 6H1zm-1 10h18l-4 6H0zm-1 10h13l-4 6H0zM32 2h24L31 22h17l-4 6H15L40 8H28z"/></svg></a>
+  <nav aria-label="Main">
+    <a href="#home" aria-current="location">Home</a><a href="#notes">Notes</a><a href="#about">About</a>
+  </nav>
+  <div class="tools">
+    <a class="github" href="https://github.com/zemaniack">GitHub <svg class="icon"><use href="#external"/></svg></a>
+    <button class="round" type="button" id="theme" aria-label="Switch to light theme"><svg class="icon"><use href="#sun"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div class="intro">
+      <h1 id="name">Ethan<br>Zemanick<span>.</span></h1>
+      <p>I build real-time computer vision and AI systems at SRC. I’m pursuing a master’s in artificial intelligence at Johns Hopkins University.</p>
+      <div class="hero-actions"><a class="pill" href="#notes">Explore notes <svg class="icon down"><use href="#arrow"/></svg></a>
+        <span class="place"><svg class="icon"><use href="#pin"/></svg>Syracuse, NY</span>
+      </div>
+    </div>
+    <figure class="studio" aria-label="Interactive mathematical sculpture">
+      <div class="stage" title="Drag to rotate">
+        <canvas id="art" aria-label="A three-dimensional knot made of fine strands. Drag or use arrow keys to turn it." tabindex="0" role="img"></canvas>
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <figcaption class="caption">
+        <span id="figure-label" class="mono" aria-live="polite">Fig. 01 <b>/</b> Trefoil knot</span>
+        <div class="transport">
+          <button id="prev" aria-label="Previous sculpture"><svg class="icon back"><use href="#arrow"/></svg></button>
+          <button id="pause" aria-label="Pause motion"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button id="next" aria-label="Next sculpture"><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    <div class="section-heading"><h2 id="notes-title">Engineering notes</h2><span class="mono"><span class="dot"></span> 02 entries</span></div>
+    <article class="entry">
+      <div class="artwork" aria-hidden="true"><svg id="layers" viewBox="0 0 220 136"></svg></div>
+      <div class="summary">
+        <div class="meta mono"><span>Investigation</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+        <h3><a href="#amd-handles">Four million handles and one AMD process</a></h3>
+        <p>How seven old driver packages led me to a Windows handle leak.</p>
+      </div>
+      <svg class="icon open-note" aria-hidden="true"><use href="#external"/></svg>
+    </article>
+    <article class="entry">
+      <div class="artwork" aria-hidden="true"><svg id="waves" viewBox="0 0 220 136"></svg></div>
+      <div class="summary">
+        <div class="meta mono"><span>Benchmark</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+        <h3><a href="#vulkan-rocm">Vulkan vs. ROCm on a Radeon RX 7900 GRE</a></h3>
+        <p>What changed when I tuned Qwen4 for a 115,108-token prompt.</p>
+      </div>
+      <svg class="icon open-note" aria-hidden="true"><use href="#external"/></svg>
+    </article>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <div>
+      <p>My favorite part of working on real-time vision systems is tracing a frame from the camera to a prediction. Where did the milliseconds go, and which ones can I get back?</p>
+      <p>I earned my bachelor’s in CSE at the University at Buffalo, where I specialized in software and AI and minored in electrical engineering.</p>
+      <p>At home, I set up an AI coding assistant I could use from my phone while keeping the model and my code on my desktop. Figuring out what slowed it down led me to compare two GPU backends and investigate a Windows process with nearly four million open handles.</p>
+      <div class="profile-links">
+        <a class="inline" href="https://www.linkedin.com/in/ethanzemanick">LinkedIn <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="inline" href="https://github.com/zemaniack">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Ethan Zemanick</span><a href="#home">Back to top <svg class="icon up"><use href="#arrow"/></svg></a></footer>
+</div>
+<dialog id="reader" aria-labelledby="story-title">
+  <div class="reader-bar"><a href="#notes" class="return"><svg class="icon back"><use href="#arrow"/></svg> Engineering notes</a><button type="button" class="round" aria-label="Close note"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="story"></div>
+</dialog>
+<template id="amd-handles">
+  <article class="story">
+    <div class="meta mono"><span>Investigation</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+    <h2 id="story-title">Four million handles and one AMD process</h2>
+    <p class="lede">I was trying to work out why Windows had so little memory left while I ran a local language model. The AMD External Events Client, <code>atieclxx.exe</code>, held nearly four million open handles.</p>
+    <p>A handle is a reference a program uses to work with something Windows manages, such as a file. After a reboot, the new process went from 10,504 handles to 18,882 in just over ten minutes. The count had started climbing before I even loaded the model.</p>
+    <h3>One package at a time</h3>
+    <p><a href="https://www.reddit.com/r/AMDHelp/comments/1yd0jgp/atieclxxexe_leaks_90_handlesmin_22m_handles_after/">An earlier investigation by u/JackONeill23</a> on a Radeon RX 9070 XT pointed to older AMD support packages containing <code>amdfendr.itz</code>. My system had seven. If each package contributed to the leak, I’d expect a smaller increase in handles every time I removed one.</p>
+    <p>I used a PowerShell script to check that no devices were assigned to those packages, export backups, then remove them individually with Windows PnPUtil. The two active support packages stayed in place. I measured the same running process for 20 seconds at baseline and 18 seconds after each change.</p>
+    <figure class="plot">
+      <figcaption>Net handles gained per second</figcaption>
+      <div class="bars" aria-label="Older packages remaining, from seven to zero"></div>
+      <div class="axis">Older packages remaining</div>
+      <output id="reading" aria-live="polite"></output>
+    </figure>
+    <p>Each removal cut the rate by about two handles per second. After the last one, the count stayed at 30,104 for another minute. Roughly seven minutes after removal it was 30,108. At the original rate, I would have expected about 5,800 additional handles. I saw four.</p>
+    <p>This was one Radeon RX 7900 GRE on Windows 11 with Adrenalin 26.11.2. I measured handle counts. I didn’t inspect the objects behind them or establish how much of the memory pressure came from this leak.</p>
+    <a href="handle-counts.csv" download class="inline">Download the nine measurements (CSV) ↓</a>
+    <h3>Check the trend on your PC</h3>
+    <p>This read-only PowerShell check samples the process for a minute. Compare readings with the same process ID. A high count alone doesn’t establish a leak.</p>
+    <pre tabindex="0"><code>foreach ($sample in 0..6) {
+    Get-Process -Name atieclxx -ErrorAction SilentlyContinue |
+        Select-Object Id, HandleCount
+    if ($sample -lt 6) { Start-Sleep -Seconds 10 }
+}</code></pre>
+    <p>Driver assignments vary between PCs. Don’t delete files from the Windows Driver Store or assume that the same packages are unused on your system.</p>
+  </article>
+</template>
+<template id="vulkan-rocm">
+  <article class="story">
+    <div class="meta mono"><span>Benchmark</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+    <h2 id="story-title">Vulkan vs. ROCm on a Radeon RX 7900 GRE</h2>
+    <p class="lede">On a 19,000-token coding prompt, switching from Vulkan to ROCm saved me less than a second. Changing one Vulkan setting saved me two.</p>
+    <h3>Keeping the model constant</h3>
+    <p>I ran both GPU backends in llama.cpp build b13132 on the same 16 GB card. I used Qwen4-35B-A3B with IQ2_S weights, the IQ4_NL lookup table on the CPU, a 131,072-token context, Q8_0 key and value caches, and one slot. My system has a Ryzen 9 7950X3D and 48 GB of DDR5.</p>
+    <p>The batch size stayed at 1,024. I varied the microbatch, the number of tokens the GPU processes together within a batch. The chart shows elapsed request time after model loading. Shorter is better.</p>
+    <figure class="plot">
+      <figcaption>Time per request</figcaption>
+      <div class="segments" role="group" aria-label="Prompt tokens">
+        <button aria-pressed="false">3.8K</button><button aria-pressed="true">19K</button><button aria-pressed="false">115K</button>
+      </div>
+      <div id="times" aria-live="polite"></div>
+      <p id="context"></p>
+    </figure>
+    <p>Vulkan at 192 finished the 18,968-token prompt in 17.77 seconds. ROCm at 128 took 19.16 seconds and Vulkan at 128 took 19.81. ROCm processed the input faster than Vulkan at 128, but generated the answer more slowly.</p>
+    <h3>What happened at 115K tokens</h3>
+    <p>I expanded my synthetic Python file to 115,108 tokens. ROCm had already reached 15.55 GiB of total dedicated GPU use in the shorter coding test. With little room left, I tested only the two Vulkan configurations at this depth.</p>
+    <p>The larger microbatch saved 16.8 seconds while using about 128 MiB more peak VRAM. Both runs recovered three hidden words in order and began the requested function. I capped each reply at 256 tokens and didn’t run the generated code.</p>
+    <p>I’d choose 192 for long, fresh prompts on this machine. I’d keep 128 handy when other applications need GPU memory. The two longer workloads had just one run per setting, so the numbers are a starting point for replication.</p>
+    <a href="qwen4-results.csv" download class="inline">Download all 14 measurements (CSV) ↓</a>
+  </article>
+</template>
+</body>
+</html>

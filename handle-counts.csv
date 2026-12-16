@@ -1,0 +1,10 @@
+sample,older_packages_remaining,start_handles,end_handles,nominal_seconds,logged_handles_per_second
+baseline,7,28904,29184,20,13.99
+step,6,29234,29450,18,11.99
+step,5,29482,29662,18,9.99
+step,4,29696,29840,18,7.99
+step,3,29860,29968,18,5.99
+step,2,29986,30058,18,4
+step,1,30068,30102,18,1.89
+step,0,30104,30104,18,0
+follow_up,0,30104,30104,60,0
