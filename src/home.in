@@ -1,0 +1,59 @@
+<a class="skip" href="#notes">Skip to notes</a>
+<div class="wrap">
+<header class="mast">
+  <a class="logo" href="#home" aria-label="Ethan Zemanick home"><svg viewBox="0 0 56 30" aria-hidden="true"><path d="M5 2h23l-4 6H1zm-1 10h18l-4 6H0zm-1 10h13l-4 6H0zM32 2h24L31 22h17l-4 6H15L40 8H28z"/></svg></a>
+  <nav aria-label="Main">
+    <a href="#home" aria-current="location">Home</a><a href="#notes">Notes</a><a href="#about">About</a>
+  </nav>
+  <div class="tools">
+    <a class="github" href="https://github.com/zemaniack">GitHub <svg class="icon"><use href="#external"/></svg></a>
+    <button class="round" type="button" id="theme" aria-label="Switch to light theme"><svg class="icon"><use href="#sun"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div class="intro">
+      <h1 id="name">Ethan<br>Zemanick<span>.</span></h1>
+      <p>I like keeping up with new technology and learning how AI systems work by building my own.</p>
+      <div class="hero-actions"><a class="pill" href="#notes">Explore notes <svg class="icon down"><use href="#arrow"/></svg></a>
+        <span class="place"><svg class="icon"><use href="#pin"/></svg>Syracuse, NY</span>
+      </div>
+    </div>
+    <figure class="studio" aria-label="Interactive mathematical sculpture">
+      <div class="stage" title="Drag to rotate">
+        <canvas id="art" aria-label="A three-dimensional knot made of fine strands. Drag or use arrow keys to turn it." tabindex="0" role="img"></canvas>
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <figcaption class="caption">
+        <span id="figure-label" class="mono" aria-live="polite">Fig. 01 <b>/</b> Trefoil knot</span>
+        <div class="transport">
+          <button id="prev" aria-label="Previous sculpture"><svg class="icon back"><use href="#arrow"/></svg></button>
+          <button id="pause" aria-label="Pause motion"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button id="next" aria-label="Next sculpture"><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    {{notes}}
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <div>
+      <p>I’m Ethan. I live in Syracuse, NY and work on real-time computer vision and AI systems at SRC. I finished my bachelor’s in Computer Science and Engineering at the University at Buffalo where I specialized in software and AI and minored in electrical engineering. I’m currently working on my master’s in AI at Johns Hopkins University.</p>
+      <p>I’ve always enjoyed keeping up with new technology and experimenting with it myself. I’m particularly interested in figuring out what something is capable of, where its limitations are and what I can do to push them further or find new ways to use it.</p>
+      <p>Outside of work and school I enjoy golfing, football, soccer, playing video games and watching TV.</p>
+      <p>I made this website to have somewhere to share the things I’m working on, what I’m learning and anything else I find interesting enough to write about.</p>
+      <div class="profile-links">
+        <a class="inline" href="https://www.linkedin.com/in/ethanzemanick">LinkedIn <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="inline" href="https://github.com/zemaniack">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Ethan Zemanick</span><a href="#home">Back to top <svg class="icon up"><use href="#arrow"/></svg></a></footer>
+</div>
+<dialog id="reader" aria-labelledby="story-title">
+  <div class="reader-bar"><a href="#notes" class="return"><svg class="icon back"><use href="#arrow"/></svg> Engineering notes</a><button type="button" class="round" aria-label="Close note"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="story"></div>
+</dialog>

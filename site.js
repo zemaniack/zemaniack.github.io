@@ -22,12 +22,12 @@
     return '<g transform="translate(110 '+y+')"><path d="M-71 0 0-29 71 0 0 29Z" stroke="#cfbcff" stroke-width=".85" fill="url(#fade)" />'+
       '<path d="M-71 0 0 29 71 0" fill="none" stroke="#dacaff" stroke-width=".85" opacity=".9"/></g>';
   });
-  $('#layers').innerHTML='<defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#8f70ec" stop-opacity=".65"/><stop offset=".52" stop-color="#433865" stop-opacity=".76"/><stop offset="1" stop-color="#c5acff" stop-opacity=".38"/></linearGradient></defs><rect width="220" height="136" fill="#28213e"/>'+plates.join('');
+  if ($('#layers')) $('#layers').innerHTML='<defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#8f70ec" stop-opacity=".65"/><stop offset=".52" stop-color="#433865" stop-opacity=".76"/><stop offset="1" stop-color="#c5acff" stop-opacity=".38"/></linearGradient></defs><rect width="220" height="136" fill="#28213e"/>'+plates.join('');
   const curves=Array.from({length:35},(_,i)=>{
     const start=28+i*2.62;
     return '<path d="M-5 '+start+'C65 '+(start+36)+' 69 '+(i*4-7)+' 112 '+(29+i*1.15)+' S180 '+(i*3.6+121)+' 230 '+(i*3-5)+'" fill="none" stroke="#bceeee" stroke-width=".8" opacity="'+(.5+.45*Math.sin(i*.09))+'"/>';
   });
-  $('#waves').innerHTML='<rect width="220" height="136" fill="#153239"/>'+curves.join('');
+  if ($('#waves')) $('#waves').innerHTML='<rect width="220" height="136" fill="#153239"/>'+curves.join('');
 
   // Embedded values keep the graphs readable when opened offline from a file.
   const handles=[
@@ -80,10 +80,19 @@
     buttons.forEach((b,i)=>b.onclick=()=>select(i));
     select(1);
   }
+  function initStory(container) {
+    if ($('.bars')) handlePlot();
+    if ($('#times')) timingPlot();
+    container.addEventListener('play',e=>{
+      for (const player of container.querySelectorAll('video,audio')) if(player!==e.target) player.pause();
+    },true);
+  }
   const reader=$('#reader');
-  const stories=new Map(Array.from(document.querySelectorAll('template[id]'),template=>['#'+template.id,template]));
-  const plots=new Map([['#amd-handles',handlePlot],['#vulkan-rocm',timingPlot]]);
-  let origin;
+  if (!reader) {
+    initStory($('.story'));
+    return;
+  }
+
   function section(){
     const navLinks=document.querySelectorAll('nav a');
     const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
@@ -94,37 +103,73 @@
       else link.removeAttribute('aria-current');
     }
   }
-  reader.addEventListener('play',e=>{
-    for(const player of reader.querySelectorAll('video,audio'))if(player!==e.target)player.pause();
-  },true);
-  const title=document.title;
-  function route(){
-    const id=location.hash;
-    const story=stories.get(id);
-    if(story){
-      if(!reader.open)origin=document.activeElement;
-      $('#story').replaceChildren(story.content.cloneNode(true));
-      plots.get(id)?.();
-      if(!reader.open)reader.showModal();
-      reader.scrollTop=0;
-      document.title=$('#story-title').textContent+' — Ethan Zemanick';
-      document.dispatchEvent(new Event('readerchange'));
-    }else{
-      if(reader.open){
-        reader.close();
-        $('#story').replaceChildren();
-        if(origin && origin!==document.body)origin.focus({preventScroll:true});
-        document.dispatchEvent(new Event('readerchange'));
+  window.addEventListener('scroll',section,{passive:true});
+  window.addEventListener('resize',section);
+  section();
+
+  // Keep shared links from the original single-page reader working.
+  function legacy(){
+    const link=Array.from(document.querySelectorAll('[data-legacy]')).find(a=>'#'+a.dataset.legacy===location.hash);
+    if(link) location.replace(link.href);
+  }
+  window.addEventListener('hashchange',legacy);
+  legacy();
+
+  // Ordinary links also work without JavaScript and on direct visits.
+  const homeTitle=document.title;
+  const homeCanonical=$('link[rel=canonical]').href;
+  const homeDescription=$('meta[name=description]').content;
+  const cache=new Map();
+  let pending;
+  function show(page){
+    const story=document.importNode(page.querySelector('.story'),true);
+    $('#story').replaceChildren(story);
+    initStory(story);
+    document.title=page.title;
+    $('link[rel=canonical]').href=page.querySelector('link[rel=canonical]').href;
+    $('meta[name=description]').content=page.querySelector('meta[name=description]').content;
+    reader.showModal();
+    reader.scrollTop=0;
+    document.dispatchEvent(new Event('readerchange'));
+  }
+  for (const link of document.querySelectorAll('.entry a')) {
+    link.addEventListener('click',async e=>{
+      if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented||!reader.showModal) return;
+      e.preventDefault();
+      pending?.abort();
+      const controller=pending=new AbortController();
+      const url=link.href;
+      try{
+        if(!cache.has(url)){
+          const response=await fetch(url,{signal:controller.signal});
+          if(!response.ok) throw Error('Unavailable');
+          const page=new DOMParser().parseFromString(await response.text(),'text/html');
+          if(!page.querySelector('.story')) throw Error('Missing story');
+          cache.set(url,page);
+        }
+        if(controller.signal.aborted) return;
+        history.pushState({note:url},'',url);
+        show(cache.get(url));
+      }catch(err){
+        if(!controller.signal.aborted) location.assign(url);
       }
-      document.title=title;
+    });
+  }
+  window.addEventListener('popstate',()=>{
+    pending?.abort();
+    if(cache.has(location.href)){
+      show(cache.get(location.href));
+    }else if(reader.open){
+      reader.close();
+      $('#story').replaceChildren();
+      document.title=homeTitle;
+      $('link[rel=canonical]').href=homeCanonical;
+      $('meta[name=description]').content=homeDescription;
+      document.dispatchEvent(new Event('readerchange'));
       section();
     }
-  }
-  function closeNote(){
-    history.replaceState(null,'','#notes');
-    route();
-    if($('#notes').getBoundingClientRect().top>innerHeight*.65)$('#notes').scrollIntoView();
-  }
+  });
+  function closeNote(){history.back()}
   reader.querySelector('button').onclick=closeNote;
   reader.querySelector('a').onclick=e=>{e.preventDefault();closeNote()};
   reader.oncancel=e=>{e.preventDefault();closeNote()};
@@ -132,8 +177,4 @@
     const r=reader.getBoundingClientRect();
     if(e.target===reader&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))closeNote();
   });
-  window.addEventListener('scroll',section,{passive:true});
-  window.addEventListener('resize',section);
-  window.addEventListener('hashchange',route);
-  route();
 })();

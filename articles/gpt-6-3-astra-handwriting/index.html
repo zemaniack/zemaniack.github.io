@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GPT-6.3 Astra Recognized My Handwriting and Keyboard Sounds | Ethan Zemanick</title>
+  <meta name="description" content="I tested whether GPT-6.3 Astra could figure out what I wrote without seeing the ink, then tried the same thing using only the sound of my keyboard.">
+  <meta name="author" content="Ethan Zemanick">
+  <link rel="canonical" href="http://zemanick.com/articles/gpt-6-3-astra-handwriting/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ethan Zemanick">
+  <meta property="og:url" content="http://zemanick.com/articles/gpt-6-3-astra-handwriting/">
+  <meta property="og:title" content="GPT-6.3 Astra Recognized My Handwriting and Keyboard Sounds | Ethan Zemanick">
+  <meta property="og:description" content="I tested whether GPT-6.3 Astra could figure out what I wrote without seeing the ink, then tried the same thing using only the sound of my keyboard.">
+  <meta property="og:image" content="http://zemanick.com/images/gpt-6-3-astra-handwriting.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GPT-6.3 Astra Recognized My Handwriting and Keyboard Sounds | Ethan Zemanick">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GPT-6.3 Astra Recognized My Handwriting and Keyboard Sounds | Ethan Zemanick">
+  <meta name="twitter:description" content="I tested whether GPT-6.3 Astra could figure out what I wrote without seeing the ink, then tried the same thing using only the sound of my keyboard.">
+  <meta name="twitter:image" content="http://zemanick.com/images/gpt-6-3-astra-handwriting.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"http://zemanick.com/articles/gpt-6-3-astra-handwriting/","mainEntityOfPage":"http://zemanick.com/articles/gpt-6-3-astra-handwriting/","headline":"GPT-6.3 Astra figured out what I wrote without seeing the ink","description":"I tested whether GPT-6.3 Astra could figure out what I wrote without seeing the ink, then tried the same thing using only the sound of my keyboard.","articleSection":"Experiment","datePublished":"2026-12-15","author":{"@type":"Person","@id":"http://zemanick.com/#ethan","name":"Ethan Zemanick","url":"http://zemanick.com/#about","sameAs":["https://github.com/zemaniack","https://www.linkedin.com/in/ethanzemanick"]},"image":["http://zemanick.com/images/gpt-6-3-astra-handwriting.png","http://zemanick.com/note.jpg","http://zemanick.com/keyboard.jpg"],"video":[{"@type":"VideoObject","name":"Writing on a sticky note with the ink out of view","thumbnailUrl":"http://zemanick.com/images/writing-blurred.jpg","uploadDate":"2026-12-16T00:12:57-05:00","duration":"PT24S","contentUrl":"http://zemanick.com/writing-blurred.mp4"},{"@type":"VideoObject","name":"GPT-6.3 Astra reconstructs my handwriting from the pen movement","thumbnailUrl":"http://zemanick.com/images/replay-blurred.jpg","uploadDate":"2026-12-16T00:12:57-05:00","duration":"PT24S","contentUrl":"http://zemanick.com/replay-blurred.mp4"}]}</script>
+  <meta name="theme-color" content="#101012">
+  <link rel="icon" href="/ez.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css?v=831f6f4ddd">
+  <script src="/site.js?v=9e5e34ee5c" defer></script>
+</head>
+<body id="home">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.4 14.2a9 9 0 0 1-10.6-11 9 9 0 1 0 10.6 11Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<main class="standalone">
+  <div class="reader-bar">
+    <a href="/#notes" class="return"><svg class="icon back"><use href="#arrow"/></svg> Engineering notes</a>
+    <button class="round" type="button" id="theme" aria-label="Switch to light theme"><svg class="icon"><use href="#sun"/></svg></button>
+  </div>
+  <article class="story" id="astra-handwriting">
+    <div class="meta mono"><span>Experiment</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+    <h1 id="story-title">GPT-6.3 Astra figured out what I wrote without seeing the ink</h1>
+    <a class="byline" href="/#about">Ethan Zemanick</a>
+
+    <p class="lede">I saw a few videos of people using GPT-6.3 Astra to figure out what they were writing without it being able to see the pad. I was curious if it would work with my handwriting so I took a video of myself writing on a sticky note and sent it to ChatGPT.</p>
+    <figure class="replay">
+      <video controls playsinline muted preload="metadata" width="720" height="1280" aria-label="Me writing with the ink out of view, 24 seconds" aria-describedby="writing-blurred.mp4-caption" style="--frame-width:39.38vh" poster="/images/writing-blurred.jpg" src="/writing-blurred.mp4"></video>
+      <figcaption id="writing-blurred.mp4-caption">The video I sent it, with the background blurred for this post.</figcaption>
+    </figure>
+    <p>All I asked it was “What did I write on the notepad? Can you reconstruct it and show me?”</p>
+    <p>It gave me a video of where it thought the tip of the pen was moving but couldn’t tell me what I wrote. I asked it again and it guessed “Hello World!” with a smiley face underneath it. I didn’t write Hello World but I did draw a smiley face.</p>
+    <p>I told it Hello World was wrong and that the video was flipped horizontally. It asked me how many letters were in each word and I told it to try again without that. This is the video it sent back.</p>
+    <figure class="replay">
+      <video controls playsinline muted preload="metadata" width="900" height="1180" aria-label="Handwriting reconstruction, 24 seconds" aria-describedby="replay-blurred.mp4-caption" style="--frame-width:53.39vh" poster="/images/replay-blurred.jpg" src="/replay-blurred.mp4"></video>
+      <figcaption id="replay-blurred.mp4-caption">My video on top with the background blurred and the reconstruction it made underneath.</figcaption>
+    </figure>
+    <p>I wrote “This is crazy if it works.” It got all 6 words and the smiley face. I was actually surprised how close it got to my handwriting as well.</p>
+    <figure class="note-photo"><img loading="lazy" src="/note.jpg" width="1536" height="2048" alt="The actual sticky note reads This is crazy if it works. A smiley face is drawn underneath."></figure>
+    <h2>I tried it with my keyboard too</h2>
+    <p>After that I wanted to see if it could figure out what I was typing just from the sound of the keys.</p>
+    <p>I sent it this picture of my keyboard and 2 recordings. In the first one I pressed each key from left to right, top to bottom, starting at the ~ key and ending at right Ctrl. I told it what order I went in so it would have a reference for what each key sounded like.</p>
+    <figure class="keyboard-photo"><div class="keyboard-frame"><img src="/keyboard.jpg" width="713" height="2048" loading="lazy" alt="My compact QWERTY keyboard with the tilde key at the top left and right Ctrl at the bottom right."></div><figcaption>The keyboard I used for both recordings.</figcaption></figure>
+    <figure class="sound-sample">
+      <figcaption id="sample-01"><span class="mono">01</span>One pass through the keyboard</figcaption>
+      <audio controls preload="metadata" aria-labelledby="sample-01" src="/keyboard-reference.m4a"><a href="/keyboard-reference.m4a">Listen to One pass through the keyboard</a></audio>
+    </figure>
+    <p>The second one was about 9 seconds of me typing. I sent both in the same message and asked it to figure out what I typed.</p>
+    <figure class="sound-sample">
+      <figcaption id="sample-02"><span class="mono">02</span>The typing test</figcaption>
+      <audio controls preload="metadata" aria-labelledby="sample-02" src="/typing-test.m4a"><a href="/typing-test.m4a">Listen to The typing test</a></audio>
+    </figure>
+    <p>Its best guess was “test my password” which is exactly what I typed. It thought there might’ve been a few more keystrokes at the end but it got all 3 words right.</p>
+    <aside class="related" aria-label="More engineering notes">
+      <p class="mono">More engineering notes</p>
+      <a href="/articles/amd-atieclxx-handle-leak/">atieclxx.exe had almost 4 million handles open on my 7900 GRE<svg class="icon"><use href="#arrow"/></svg></a>
+      <a href="/articles/vulkan-vs-rocm-7900-gre/">Vulkan vs. ROCm on my 7900 GRE<svg class="icon"><use href="#arrow"/></svg></a>
+    </aside>
+  </article>
+</main>
+</body>
+</html>

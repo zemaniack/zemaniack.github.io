@@ -1,0 +1,35 @@
+{
+  "slug": "vulkan-vs-rocm-7900-gre",
+  "legacy": "vulkan-rocm",
+  "date": "2026-12-15",
+  "order": 2,
+  "category": "Benchmark",
+  "headline": "Vulkan vs. ROCm on my 7900 GRE",
+  "summary": "I wanted to see how much faster I could get Qwen4 to run and still keep 128K context.",
+  "title": "llama.cpp Vulkan vs ROCm — RX 7900 GRE Benchmarks",
+  "description": "I benchmarked Qwen4-35B-A3B on a 16GB AMD GPU to see which backend delivered better performance with 128K context."
+}
+
+
+    <p class="lede">I have an AMD CPU and GPU and I was curious if I could get any better performance out of llama.cpp using ROCm instead of Vulkan.</p>
+    <p>I’m running Qwen4-35B-A3B on a 7900 GRE with 16GB of VRAM. I already had 128K context working on Vulkan so I kept that the same for all of the tests.</p>
+    <p>When I’m using it to work on a project I can end up sending it a few thousand lines of code just to get a couple lines back. I wanted to know how long I’d be waiting on it so I timed the entire request with the model already loaded.</p>
+    <p>I started with a microbatch of 128 on both and then tried 192 on Vulkan. That’s how many tokens the GPU processes at a time. I left the batch size at 1,024.</p>
+    <figure class="plot">
+      <figcaption>Time per request</figcaption>
+      <div class="segments" role="group" aria-label="Prompt tokens">
+        <button aria-pressed="false">3.8K</button><button aria-pressed="true">19K</button><button aria-pressed="false">115K</button>
+      </div>
+      <div id="times" aria-live="polite"></div>
+      <p id="context"></p>
+    </figure>
+    <p>With 18,968 tokens in the prompt, ROCm got through the file faster but took longer to generate the response. With both set to 128 I ended up waiting 19.81 seconds on Vulkan and 19.16 on ROCm.</p>
+    <p>Just changing the microbatch on Vulkan from 128 to 192 brought it down to 17.77 seconds.</p>
+    <h2>Trying it with 115K tokens</h2>
+    <p>I was more interested in how much of a difference it would make once I got closer to 128K so I expanded the test Python file until the prompt was 115,108 tokens. I’d already seen total VRAM usage hit 15.55 GiB with ROCm on the smaller file so I only tried this one on Vulkan.</p>
+    <p>At 128 it took 166.58 seconds and at 192 it took 149.77. I ended up saving about 17 seconds for an extra 128 MiB of peak VRAM usage.</p>
+    <p>I had it find 3 words I’d put throughout the file and write a function. Both times it got all 3 in order and started writing the function. I limited the response to 256 tokens and didn’t run the code.</p>
+    <p>I ended up going with Vulkan at 192 on my pc. I ran the short test 3 times per setting but only ran each of the longer ones once per setting.</p>
+    <h2>What I was running</h2>
+    <p>I have a Ryzen 9 7950X3D and 48GB of DDR5. I used llama.cpp build b13132 with the IQ2_S version of Qwen4-35B-A3B and kept the IQ4_NL lookup table on the CPU. I used a single slot with 131,072 tokens and Q8_0 for both the key and value caches.</p>
+    <a href="/qwen4-results.csv" download class="inline">Download all 14 measurements (CSV) ↓</a>

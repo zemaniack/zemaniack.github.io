@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>http://zemanick.com/</loc>
+    <image:image><image:loc>http://zemanick.com/images/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>http://zemanick.com/articles/gpt-6-3-astra-handwriting/</loc>
+    <image:image><image:loc>http://zemanick.com/images/gpt-6-3-astra-handwriting.png</image:loc></image:image>
+    <image:image><image:loc>http://zemanick.com/note.jpg</image:loc></image:image>
+    <image:image><image:loc>http://zemanick.com/keyboard.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>http://zemanick.com/articles/amd-atieclxx-handle-leak/</loc>
+    <image:image><image:loc>http://zemanick.com/images/amd-atieclxx-handle-leak.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>http://zemanick.com/articles/vulkan-vs-rocm-7900-gre/</loc>
+    <image:image><image:loc>http://zemanick.com/images/vulkan-vs-rocm-7900-gre.png</image:loc></image:image>
+  </url>
+</urlset>

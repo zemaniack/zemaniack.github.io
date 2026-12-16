@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>llama.cpp Vulkan vs ROCm — RX 7900 GRE Benchmarks | Ethan Zemanick</title>
+  <meta name="description" content="I benchmarked Qwen4-35B-A3B on a 16GB AMD GPU to see which backend delivered better performance with 128K context.">
+  <meta name="author" content="Ethan Zemanick">
+  <link rel="canonical" href="http://zemanick.com/articles/vulkan-vs-rocm-7900-gre/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ethan Zemanick">
+  <meta property="og:url" content="http://zemanick.com/articles/vulkan-vs-rocm-7900-gre/">
+  <meta property="og:title" content="llama.cpp Vulkan vs ROCm — RX 7900 GRE Benchmarks | Ethan Zemanick">
+  <meta property="og:description" content="I benchmarked Qwen4-35B-A3B on a 16GB AMD GPU to see which backend delivered better performance with 128K context.">
+  <meta property="og:image" content="http://zemanick.com/images/vulkan-vs-rocm-7900-gre.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="llama.cpp Vulkan vs ROCm — RX 7900 GRE Benchmarks | Ethan Zemanick">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="llama.cpp Vulkan vs ROCm — RX 7900 GRE Benchmarks | Ethan Zemanick">
+  <meta name="twitter:description" content="I benchmarked Qwen4-35B-A3B on a 16GB AMD GPU to see which backend delivered better performance with 128K context.">
+  <meta name="twitter:image" content="http://zemanick.com/images/vulkan-vs-rocm-7900-gre.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"http://zemanick.com/articles/vulkan-vs-rocm-7900-gre/","mainEntityOfPage":"http://zemanick.com/articles/vulkan-vs-rocm-7900-gre/","headline":"Vulkan vs. ROCm on my 7900 GRE","description":"I benchmarked Qwen4-35B-A3B on a 16GB AMD GPU to see which backend delivered better performance with 128K context.","articleSection":"Benchmark","datePublished":"2026-12-15","author":{"@type":"Person","@id":"http://zemanick.com/#ethan","name":"Ethan Zemanick","url":"http://zemanick.com/#about","sameAs":["https://github.com/zemaniack","https://www.linkedin.com/in/ethanzemanick"]},"image":["http://zemanick.com/images/vulkan-vs-rocm-7900-gre.png"]}</script>
+  <meta name="theme-color" content="#101012">
+  <link rel="icon" href="/ez.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css?v=831f6f4ddd">
+  <script src="/site.js?v=9e5e34ee5c" defer></script>
+</head>
+<body id="home">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.4 14.2a9 9 0 0 1-10.6-11 9 9 0 1 0 10.6 11Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<main class="standalone">
+  <div class="reader-bar">
+    <a href="/#notes" class="return"><svg class="icon back"><use href="#arrow"/></svg> Engineering notes</a>
+    <button class="round" type="button" id="theme" aria-label="Switch to light theme"><svg class="icon"><use href="#sun"/></svg></button>
+  </div>
+  <article class="story" id="vulkan-rocm">
+    <div class="meta mono"><span>Benchmark</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+    <h1 id="story-title">Vulkan vs. ROCm on my 7900 GRE</h1>
+    <a class="byline" href="/#about">Ethan Zemanick</a>
+
+    <p class="lede">I have an AMD CPU and GPU and I was curious if I could get any better performance out of llama.cpp using ROCm instead of Vulkan.</p>
+    <p>I’m running Qwen4-35B-A3B on a 7900 GRE with 16GB of VRAM. I already had 128K context working on Vulkan so I kept that the same for all of the tests.</p>
+    <p>When I’m using it to work on a project I can end up sending it a few thousand lines of code just to get a couple lines back. I wanted to know how long I’d be waiting on it so I timed the entire request with the model already loaded.</p>
+    <p>I started with a microbatch of 128 on both and then tried 192 on Vulkan. That’s how many tokens the GPU processes at a time. I left the batch size at 1,024.</p>
+    <figure class="plot">
+      <figcaption>Time per request</figcaption>
+      <div class="segments" role="group" aria-label="Prompt tokens">
+        <button aria-pressed="false">3.8K</button><button aria-pressed="true">19K</button><button aria-pressed="false">115K</button>
+      </div>
+      <div id="times" aria-live="polite"></div>
+      <p id="context"></p>
+    </figure>
+    <p>With 18,968 tokens in the prompt, ROCm got through the file faster but took longer to generate the response. With both set to 128 I ended up waiting 19.81 seconds on Vulkan and 19.16 on ROCm.</p>
+    <p>Just changing the microbatch on Vulkan from 128 to 192 brought it down to 17.77 seconds.</p>
+    <h2>Trying it with 115K tokens</h2>
+    <p>I was more interested in how much of a difference it would make once I got closer to 128K so I expanded the test Python file until the prompt was 115,108 tokens. I’d already seen total VRAM usage hit 15.55 GiB with ROCm on the smaller file so I only tried this one on Vulkan.</p>
+    <p>At 128 it took 166.58 seconds and at 192 it took 149.77. I ended up saving about 17 seconds for an extra 128 MiB of peak VRAM usage.</p>
+    <p>I had it find 3 words I’d put throughout the file and write a function. Both times it got all 3 in order and started writing the function. I limited the response to 256 tokens and didn’t run the code.</p>
+    <p>I ended up going with Vulkan at 192 on my pc. I ran the short test 3 times per setting but only ran each of the longer ones once per setting.</p>
+    <h2>What I was running</h2>
+    <p>I have a Ryzen 9 7950X3D and 48GB of DDR5. I used llama.cpp build b13132 with the IQ2_S version of Qwen4-35B-A3B and kept the IQ4_NL lookup table on the CPU. I used a single slot with 131,072 tokens and Q8_0 for both the key and value caches.</p>
+    <a href="/qwen4-results.csv" download class="inline">Download all 14 measurements (CSV) ↓</a>
+    <aside class="related" aria-label="More engineering notes">
+      <p class="mono">More engineering notes</p>
+      <a href="/articles/gpt-6-3-astra-handwriting/">GPT-6.3 Astra figured out what I wrote without seeing the ink<svg class="icon"><use href="#arrow"/></svg></a>
+      <a href="/articles/amd-atieclxx-handle-leak/">atieclxx.exe had almost 4 million handles open on my 7900 GRE<svg class="icon"><use href="#arrow"/></svg></a>
+    </aside>
+  </article>
+</main>
+</body>
+</html>

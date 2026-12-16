@@ -1,0 +1,36 @@
+{
+  "slug": "amd-atieclxx-handle-leak",
+  "legacy": "amd-handles",
+  "date": "2026-12-15",
+  "order": 1,
+  "category": "Investigation",
+  "headline": "atieclxx.exe had almost 4 million handles open on my 7900 GRE",
+  "summary": "I restarted my pc and it was still adding about 840 handles a minute.",
+  "title": "AMD atieclxx.exe Handle Leak — Nearly 4 Million Handles",
+  "description": "I investigated an AMD driver issue that was adding roughly 840 handles per minute on my Radeon RX 7900 GRE."
+}
+
+
+    <p class="lede">I’ve been trying to figure out how large of a model I can realistically run on my pc and still have a decent amount of context. I have a 7900 GRE and 48GB of RAM and while looking into what was using so much of my RAM I noticed <code>atieclxx.exe</code> had almost 4 million handles open.</p>
+    <p>I restarted my pc and checked it a couple times before loading the model back up. It went from 10,504 to 18,882 in a little over 10 minutes.</p>
+    <p>I found <a href="https://www.reddit.com/r/AMDHelp/comments/1yd0jgp/atieclxxexe_leaks_90_handlesmin_22m_handles_after/">a post by JackONeill23</a> about the same issue on a 9070 XT. They had 2 old AMD Windows Support Components packages with <code>amdfendr.itz</code> in them. I had 7.</p>
+    <p>I wanted to see if it was just one of the 7 causing it or if it was all of them, so after checking that none were in use and backing them up I removed them one at a time. With all 7 it was going up by 14 handles a second. Each one I removed slowed it down by almost exactly 2 handles a second without me having to restart <code>atieclxx.exe</code>.</p>
+    <p>I checked the device assignments in PowerShell and used PnPUtil for the backups and removals. I left the 2 active packages alone. I checked the count over 20 seconds to start with and then over 18 seconds after each removal.</p>
+    <figure class="plot">
+      <figcaption>Net handles gained per second</figcaption>
+      <div class="bars" aria-label="Older packages remaining, from seven to zero"></div>
+      <div class="axis">Older packages remaining</div>
+      <output id="reading" aria-live="polite"></output>
+    </figure>
+    <p>When I removed the last one I was at 30,104. An hour and a half later I was at 30,106.</p>
+    <p>I didn’t check what each handle was pointing to or how much of my RAM the leak was actually using.</p>
+    <p>I’m on Windows 11 Pro, Adrenalin 26.11.2. I sent a bug report to AMD as well.</p>
+    <a href="/handle-counts.csv" download class="inline">Download the handle counts (CSV) ↓</a>
+    <h2>How I checked the handle count</h2>
+    <p>If you want to check yours you can run this in PowerShell. It’ll give you the process ID and handle count every 10 seconds for a minute. I was looking at how much the count went up while the ID stayed the same.</p>
+    <pre tabindex="0"><code>foreach ($sample in 0..6) {
+    Get-Process -Name atieclxx -ErrorAction SilentlyContinue |
+        Select-Object Id, HandleCount
+    if ($sample -lt 6) { Start-Sleep -Seconds 10 }
+}</code></pre>
+    <p>This only reads the counts. The packages I had sitting there unused could still be in use on your pc. Don’t delete files out of the Windows Driver Store.</p>

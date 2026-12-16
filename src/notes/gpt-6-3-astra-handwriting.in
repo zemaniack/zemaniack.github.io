@@ -1,0 +1,60 @@
+{
+  "slug": "gpt-6-3-astra-handwriting",
+  "legacy": "astra-handwriting",
+  "date": "2026-12-15",
+  "category": "Experiment",
+  "headline": "GPT-6.3 Astra figured out what I wrote without seeing the ink",
+  "summary": "I sent it a 24 second video of me writing on a sticky note and then tried it with the sound of my keyboard.",
+  "title": "GPT-6.3 Astra Recognized My Handwriting and Keyboard Sounds",
+  "description": "I tested whether GPT-6.3 Astra could figure out what I wrote without seeing the ink, then tried the same thing using only the sound of my keyboard.",
+  "videos": [
+    {
+      "name": "Writing on a sticky note with the ink out of view",
+      "file": "writing-blurred.mp4",
+      "poster": "images/writing-blurred.jpg",
+      "duration": "PT24S",
+      "uploadDate": "2026-12-16T00:12:57-05:00"
+    },
+    {
+      "name": "GPT-6.3 Astra reconstructs my handwriting from the pen movement",
+      "file": "replay-blurred.mp4",
+      "poster": "images/replay-blurred.jpg",
+      "duration": "PT24S",
+      "uploadDate": "2026-12-16T00:12:57-05:00"
+    }
+  ],
+  "images": [
+    "note.jpg",
+    "keyboard.jpg"
+  ]
+}
+
+
+    <p class="lede">I saw a few videos of people using GPT-6.3 Astra to figure out what they were writing without it being able to see the pad. I was curious if it would work with my handwriting so I took a video of myself writing on a sticky note and sent it to ChatGPT.</p>
+    <figure class="replay">
+      <video controls playsinline muted preload="metadata" width="720" height="1280" aria-label="Me writing with the ink out of view, 24 seconds" aria-describedby="writing-blurred.mp4-caption" style="--frame-width:39.38vh" poster="/images/writing-blurred.jpg" src="/writing-blurred.mp4"></video>
+      <figcaption id="writing-blurred.mp4-caption">The video I sent it, with the background blurred for this post.</figcaption>
+    </figure>
+    <p>All I asked it was “What did I write on the notepad? Can you reconstruct it and show me?”</p>
+    <p>It gave me a video of where it thought the tip of the pen was moving but couldn’t tell me what I wrote. I asked it again and it guessed “Hello World!” with a smiley face underneath it. I didn’t write Hello World but I did draw a smiley face.</p>
+    <p>I told it Hello World was wrong and that the video was flipped horizontally. It asked me how many letters were in each word and I told it to try again without that. This is the video it sent back.</p>
+    <figure class="replay">
+      <video controls playsinline muted preload="metadata" width="900" height="1180" aria-label="Handwriting reconstruction, 24 seconds" aria-describedby="replay-blurred.mp4-caption" style="--frame-width:53.39vh" poster="/images/replay-blurred.jpg" src="/replay-blurred.mp4"></video>
+      <figcaption id="replay-blurred.mp4-caption">My video on top with the background blurred and the reconstruction it made underneath.</figcaption>
+    </figure>
+    <p>I wrote “This is crazy if it works.” It got all 6 words and the smiley face. I was actually surprised how close it got to my handwriting as well.</p>
+    <figure class="note-photo"><img loading="lazy" src="/note.jpg" width="1536" height="2048" alt="The actual sticky note reads This is crazy if it works. A smiley face is drawn underneath."></figure>
+    <h2>I tried it with my keyboard too</h2>
+    <p>After that I wanted to see if it could figure out what I was typing just from the sound of the keys.</p>
+    <p>I sent it this picture of my keyboard and 2 recordings. In the first one I pressed each key from left to right, top to bottom, starting at the ~ key and ending at right Ctrl. I told it what order I went in so it would have a reference for what each key sounded like.</p>
+    <figure class="keyboard-photo"><div class="keyboard-frame"><img src="/keyboard.jpg" width="713" height="2048" loading="lazy" alt="My compact QWERTY keyboard with the tilde key at the top left and right Ctrl at the bottom right."></div><figcaption>The keyboard I used for both recordings.</figcaption></figure>
+    <figure class="sound-sample">
+      <figcaption id="sample-01"><span class="mono">01</span>One pass through the keyboard</figcaption>
+      <audio controls preload="metadata" aria-labelledby="sample-01" src="/keyboard-reference.m4a"><a href="/keyboard-reference.m4a">Listen to One pass through the keyboard</a></audio>
+    </figure>
+    <p>The second one was about 9 seconds of me typing. I sent both in the same message and asked it to figure out what I typed.</p>
+    <figure class="sound-sample">
+      <figcaption id="sample-02"><span class="mono">02</span>The typing test</figcaption>
+      <audio controls preload="metadata" aria-labelledby="sample-02" src="/typing-test.m4a"><a href="/typing-test.m4a">Listen to The typing test</a></audio>
+    </figure>
+    <p>Its best guess was “test my password” which is exactly what I typed. It thought there might’ve been a few more keystrokes at the end but it got all 3 words right.</p>

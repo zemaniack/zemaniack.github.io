@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AMD atieclxx.exe Handle Leak — Nearly 4 Million Handles | Ethan Zemanick</title>
+  <meta name="description" content="I investigated an AMD driver issue that was adding roughly 840 handles per minute on my Radeon RX 7900 GRE.">
+  <meta name="author" content="Ethan Zemanick">
+  <link rel="canonical" href="http://zemanick.com/articles/amd-atieclxx-handle-leak/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ethan Zemanick">
+  <meta property="og:url" content="http://zemanick.com/articles/amd-atieclxx-handle-leak/">
+  <meta property="og:title" content="AMD atieclxx.exe Handle Leak — Nearly 4 Million Handles | Ethan Zemanick">
+  <meta property="og:description" content="I investigated an AMD driver issue that was adding roughly 840 handles per minute on my Radeon RX 7900 GRE.">
+  <meta property="og:image" content="http://zemanick.com/images/amd-atieclxx-handle-leak.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AMD atieclxx.exe Handle Leak — Nearly 4 Million Handles | Ethan Zemanick">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AMD atieclxx.exe Handle Leak — Nearly 4 Million Handles | Ethan Zemanick">
+  <meta name="twitter:description" content="I investigated an AMD driver issue that was adding roughly 840 handles per minute on my Radeon RX 7900 GRE.">
+  <meta name="twitter:image" content="http://zemanick.com/images/amd-atieclxx-handle-leak.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"http://zemanick.com/articles/amd-atieclxx-handle-leak/","mainEntityOfPage":"http://zemanick.com/articles/amd-atieclxx-handle-leak/","headline":"atieclxx.exe had almost 4 million handles open on my 7900 GRE","description":"I investigated an AMD driver issue that was adding roughly 840 handles per minute on my Radeon RX 7900 GRE.","articleSection":"Investigation","datePublished":"2026-12-15","author":{"@type":"Person","@id":"http://zemanick.com/#ethan","name":"Ethan Zemanick","url":"http://zemanick.com/#about","sameAs":["https://github.com/zemaniack","https://www.linkedin.com/in/ethanzemanick"]},"image":["http://zemanick.com/images/amd-atieclxx-handle-leak.png"]}</script>
+  <meta name="theme-color" content="#101012">
+  <link rel="icon" href="/ez.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css?v=831f6f4ddd">
+  <script src="/site.js?v=9e5e34ee5c" defer></script>
+</head>
+<body id="home">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.4 14.2a9 9 0 0 1-10.6-11 9 9 0 1 0 10.6 11Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<main class="standalone">
+  <div class="reader-bar">
+    <a href="/#notes" class="return"><svg class="icon back"><use href="#arrow"/></svg> Engineering notes</a>
+    <button class="round" type="button" id="theme" aria-label="Switch to light theme"><svg class="icon"><use href="#sun"/></svg></button>
+  </div>
+  <article class="story" id="amd-handles">
+    <div class="meta mono"><span>Investigation</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+    <h1 id="story-title">atieclxx.exe had almost 4 million handles open on my 7900 GRE</h1>
+    <a class="byline" href="/#about">Ethan Zemanick</a>
+
+    <p class="lede">I’ve been trying to figure out how large of a model I can realistically run on my pc and still have a decent amount of context. I have a 7900 GRE and 48GB of RAM and while looking into what was using so much of my RAM I noticed <code>atieclxx.exe</code> had almost 4 million handles open.</p>
+    <p>I restarted my pc and checked it a couple times before loading the model back up. It went from 10,504 to 18,882 in a little over 10 minutes.</p>
+    <p>I found <a href="https://www.reddit.com/r/AMDHelp/comments/1yd0jgp/atieclxxexe_leaks_90_handlesmin_22m_handles_after/">a post by JackONeill23</a> about the same issue on a 9070 XT. They had 2 old AMD Windows Support Components packages with <code>amdfendr.itz</code> in them. I had 7.</p>
+    <p>I wanted to see if it was just one of the 7 causing it or if it was all of them, so after checking that none were in use and backing them up I removed them one at a time. With all 7 it was going up by 14 handles a second. Each one I removed slowed it down by almost exactly 2 handles a second without me having to restart <code>atieclxx.exe</code>.</p>
+    <p>I checked the device assignments in PowerShell and used PnPUtil for the backups and removals. I left the 2 active packages alone. I checked the count over 20 seconds to start with and then over 18 seconds after each removal.</p>
+    <figure class="plot">
+      <figcaption>Net handles gained per second</figcaption>
+      <div class="bars" aria-label="Older packages remaining, from seven to zero"></div>
+      <div class="axis">Older packages remaining</div>
+      <output id="reading" aria-live="polite"></output>
+    </figure>
+    <p>When I removed the last one I was at 30,104. An hour and a half later I was at 30,106.</p>
+    <p>I didn’t check what each handle was pointing to or how much of my RAM the leak was actually using.</p>
+    <p>I’m on Windows 11 Pro, Adrenalin 26.11.2. I sent a bug report to AMD as well.</p>
+    <a href="/handle-counts.csv" download class="inline">Download the handle counts (CSV) ↓</a>
+    <h2>How I checked the handle count</h2>
+    <p>If you want to check yours you can run this in PowerShell. It’ll give you the process ID and handle count every 10 seconds for a minute. I was looking at how much the count went up while the ID stayed the same.</p>
+    <pre tabindex="0"><code>foreach ($sample in 0..6) {
+    Get-Process -Name atieclxx -ErrorAction SilentlyContinue |
+        Select-Object Id, HandleCount
+    if ($sample -lt 6) { Start-Sleep -Seconds 10 }
+}</code></pre>
+    <p>This only reads the counts. The packages I had sitting there unused could still be in use on your pc. Don’t delete files out of the Windows Driver Store.</p>
+    <aside class="related" aria-label="More engineering notes">
+      <p class="mono">More engineering notes</p>
+      <a href="/articles/gpt-6-3-astra-handwriting/">GPT-6.3 Astra figured out what I wrote without seeing the ink<svg class="icon"><use href="#arrow"/></svg></a>
+      <a href="/articles/vulkan-vs-rocm-7900-gre/">Vulkan vs. ROCm on my 7900 GRE<svg class="icon"><use href="#arrow"/></svg></a>
+    </aside>
+  </article>
+</main>
+</body>
+</html>
