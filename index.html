@@ -7,8 +7,8 @@
   <meta name="description" content="I like keeping up with new technology and learning how AI systems work by building my own. Engineering notes by Ethan Zemanick in Syracuse, NY.">
   <meta name="theme-color" content="#101012">
   <link rel="icon" href="ez.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=5fb42c0f3a">
+  <script src="site.js?v=54ce627e1e" defer></script>
   <script src="sculpture.js" defer></script>
 </head>
 <body id="home">
@@ -57,7 +57,18 @@
     </figure>
   </section>
   <section class="notes" id="notes" aria-labelledby="notes-title">
-    <div class="section-heading"><h2 id="notes-title">Engineering notes</h2><span class="mono"><span class="dot"></span> 02 entries</span></div>
+    <div class="section-heading"><h2 id="notes-title">Engineering notes</h2><span class="mono"><span class="dot"></span> 03 entries</span></div>
+    <article class="entry">
+      <div class="artwork" aria-hidden="true"><svg viewBox="0 0 220 136">
+        <rect width="220" height="136" fill="#393021"/>
+        <g fill="none" stroke="#ffe3a0" stroke-linecap="round"><path d="M-10 89.0 C26 90 59 36 49 24 S18 134.0 80 68 Q126 18 105 74 T150 56 Q200 1 160 65 T240 47" stroke-width=".95" opacity="0.26"/><path d="M-10 90.5 C26 91 59 36 49 24 S18 132.5 80 69 Q126 20 105 75 T150 58 Q200 4 160 67 T240 50" stroke-width=".95" opacity="0.31"/><path d="M-10 92.0 C26 92 59 36 49 24 S18 131.0 80 70 Q126 22 105 76 T150 60 Q200 7 160 69 T240 53" stroke-width=".95" opacity="0.36"/><path d="M-10 93.5 C26 93 59 36 49 24 S18 129.5 80 71 Q126 24 105 77 T150 62 Q200 10 160 71 T240 56" stroke-width=".95" opacity="0.41"/><path d="M-10 95.0 C26 94 59 36 49 24 S18 128.0 80 72 Q126 26 105 78 T150 64 Q200 13 160 73 T240 59" stroke-width=".95" opacity="0.46"/><path d="M-10 96.5 C26 95 59 36 49 24 S18 126.5 80 73 Q126 28 105 79 T150 66 Q200 16 160 75 T240 62" stroke-width=".95" opacity="0.51"/><path d="M-10 98.0 C26 96 59 36 49 24 S18 125.0 80 74 Q126 30 105 80 T150 68 Q200 19 160 77 T240 65" stroke-width=".95" opacity="0.56"/><path d="M-10 99.5 C26 97 59 36 49 24 S18 123.5 80 75 Q126 32 105 81 T150 70 Q200 22 160 79 T240 68" stroke-width=".95" opacity="0.61"/><path d="M-10 101.0 C26 98 59 36 49 24 S18 122.0 80 76 Q126 34 105 82 T150 72 Q200 25 160 81 T240 71" stroke-width=".95" opacity="0.66"/><path d="M-10 102.5 C26 99 59 36 49 24 S18 120.5 80 77 Q126 36 105 83 T150 74 Q200 28 160 83 T240 74" stroke-width=".95" opacity="0.71"/><path d="M-10 104.0 C26 100 59 36 49 24 S18 119.0 80 78 Q126 38 105 84 T150 76 Q200 31 160 85 T240 77" stroke-width=".95" opacity="0.76"/><path d="M-10 105.5 C26 101 59 36 49 24 S18 117.5 80 79 Q126 40 105 85 T150 78 Q200 34 160 87 T240 80" stroke-width=".95" opacity="0.81"/><path d="M-10 107.0 C26 102 59 36 49 24 S18 116.0 80 80 Q126 42 105 86 T150 80 Q200 37 160 89 T240 83" stroke-width=".95" opacity="0.86"/><path d="M-10 108.5 C26 103 59 36 49 24 S18 114.5 80 81 Q126 44 105 87 T150 82 Q200 40 160 91 T240 86" stroke-width=".95" opacity="0.91"/></g></svg></div>
+      <div class="summary">
+        <div class="meta mono"><span>Experiment</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+        <h3><a href="#astra-handwriting">GPT-6.3 Astra figured out what I wrote without seeing the ink</a></h3>
+        <p>I sent it a 24 second video of me writing on a sticky note and then tried it with the sound of my keyboard.</p>
+      </div>
+      <svg class="icon open-note" aria-hidden="true"><use href="#external"/></svg>
+    </article>
     <article class="entry">
       <div class="artwork" aria-hidden="true"><svg id="layers" viewBox="0 0 220 136"></svg></div>
       <div class="summary">
@@ -97,6 +108,40 @@
   <div class="reader-bar"><a href="#notes" class="return"><svg class="icon back"><use href="#arrow"/></svg> Engineering notes</a><button type="button" class="round" aria-label="Close note"><svg class="icon"><use href="#close"/></svg></button></div>
   <div id="story"></div>
 </dialog>
+<template id="astra-handwriting">
+  <article class="story experiment">
+    <div class="meta mono"><span>Experiment</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+    <h2 id="story-title">GPT-6.3 Astra figured out what I wrote without seeing the ink</h2>
+    <p class="lede">I saw a few videos of people using GPT-6.3 Astra to figure out what they were writing without it being able to see the pad. I was curious if it would work with my handwriting so I took a video of myself writing on a sticky note and sent it to ChatGPT.</p>
+    <figure class="replay">
+      <video controls playsinline muted preload="metadata" width="720" height="1280" aria-label="Me writing with the ink out of view, 24 seconds" aria-describedby="writing-blurred.mp4-caption" style="--frame-width:39.38vh" src="writing-blurred.mp4#t=0.1"></video>
+      <figcaption id="writing-blurred.mp4-caption">The video I sent it, with the background blurred for this post.</figcaption>
+    </figure>
+    <p>All I asked it was “What did I write on the notepad? Can you reconstruct it and show me?”</p>
+    <p>It gave me a video of where it thought the tip of the pen was moving but couldn’t tell me what I wrote. I asked it again and it guessed “Hello World!” with a smiley face underneath it. I didn’t write Hello World but I did draw a smiley face.</p>
+    <p>I told it Hello World was wrong and that the video was flipped horizontally. It asked me how many letters were in each word and I told it to try again without that. This is the video it sent back.</p>
+    <figure class="replay">
+      <video controls playsinline muted preload="metadata" width="900" height="1180" aria-label="Handwriting reconstruction, 24 seconds" aria-describedby="replay-blurred.mp4-caption" style="--frame-width:53.39vh" src="replay-blurred.mp4#t=0.1"></video>
+      <figcaption id="replay-blurred.mp4-caption">My video on top with the background blurred and the reconstruction it made underneath.</figcaption>
+    </figure>
+    <p>I wrote “This is crazy if it works.” It got all 6 words and the smiley face. I was actually surprised how close it got to my handwriting as well.</p>
+    <figure class="note-photo"><img loading="lazy" src="note.jpg" alt="The actual sticky note reads This is crazy if it works. A smiley face is drawn underneath."></figure>
+    <h3>I tried it with my keyboard too</h3>
+    <p>After that I wanted to see if it could figure out what I was typing just from the sound of the keys.</p>
+    <p>I sent it this picture of my keyboard and 2 recordings. In the first one I pressed each key from left to right, top to bottom, starting at the ~ key and ending at right Ctrl. I told it what order I went in so it would have a reference for what each key sounded like.</p>
+    <figure class="keyboard-photo"><div class="keyboard-frame"><img src="keyboard.jpg" loading="lazy" alt="My compact QWERTY keyboard with the tilde key at the top left and right Ctrl at the bottom right."></div><figcaption>The keyboard I used for both recordings.</figcaption></figure>
+    <figure class="sound-sample">
+      <figcaption id="sample-01"><span class="mono">01</span>One pass through the keyboard</figcaption>
+      <audio controls preload="metadata" aria-labelledby="sample-01" src="keyboard-reference.m4a"><a href="keyboard-reference.m4a">Listen to One pass through the keyboard</a></audio>
+    </figure>
+    <p>The second one was about 9 seconds of me typing. I sent both in the same message and asked it to figure out what I typed.</p>
+    <figure class="sound-sample">
+      <figcaption id="sample-02"><span class="mono">02</span>The typing test</figcaption>
+      <audio controls preload="metadata" aria-labelledby="sample-02" src="typing-test.m4a"><a href="typing-test.m4a">Listen to The typing test</a></audio>
+    </figure>
+    <p>Its best guess was “test my password” which is exactly what I typed. It thought there might’ve been a few more keystrokes at the end but it got all 3 words right.</p>
+  </article>
+</template>
 <template id="amd-handles">
   <article class="story">
     <div class="meta mono"><span>Investigation</span><time datetime="2026-12-15">Dec 15, 2026</time></div>

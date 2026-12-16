@@ -81,7 +81,8 @@
     select(1);
   }
   const reader=$('#reader');
-  const stories=['#amd-handles','#vulkan-rocm'];
+  const stories=new Map(Array.from(document.querySelectorAll('template[id]'),template=>['#'+template.id,template]));
+  const plots=new Map([['#amd-handles',handlePlot],['#vulkan-rocm',timingPlot]]);
   let origin;
   function section(){
     const navLinks=document.querySelectorAll('nav a');
@@ -93,13 +94,17 @@
       else link.removeAttribute('aria-current');
     }
   }
+  reader.addEventListener('play',e=>{
+    for(const player of reader.querySelectorAll('video,audio'))if(player!==e.target)player.pause();
+  },true);
   const title=document.title;
   function route(){
     const id=location.hash;
-    if(stories.includes(id)){
+    const story=stories.get(id);
+    if(story){
       if(!reader.open)origin=document.activeElement;
-      $('#story').replaceChildren($(id).content.cloneNode(true));
-      if(id===stories[0])handlePlot();else timingPlot();
+      $('#story').replaceChildren(story.content.cloneNode(true));
+      plots.get(id)?.();
       if(!reader.open)reader.showModal();
       reader.scrollTop=0;
       document.title=$('#story-title').textContent+' — Ethan Zemanick';
